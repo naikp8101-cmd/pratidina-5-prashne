@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಪ್ರತಿದಿನ 5 ಪ್ರಶ್ನೆ - ಕನ್ನಡ ಸಾಮಾನ್ಯ ಜ್ಞಾನ ಕ್ವಿಜ್</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --bonus: #b45309;
+      --bonus-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Kannada", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    .app-wrap {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+    }
+    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .lb-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .date-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .date-badge.bonus-tag {
+      background: var(--bonus-bg);
+      color: var(--bonus);
+    }
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+    .feedback {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .explanation-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--muted);
+      display: none;
+    }
+    .share-bonus-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .share-bonus-box p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+    .share-status {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 6px;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      flex: 1;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-bonus {
+      background: #d97706;
+      color: #fff;
+    }
+    .result-box {
+      text-align: center;
+      padding: 8px 0;
+    }
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .lb-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 16px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .lb-table th, .lb-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ad-slot {
+      width: 320px;
+      min-height: 50px;
+      margin: 2px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .ad-frame {
+      width: 320px;
+      height: 50px;
+      border: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header>
+      <h1>ಪ್ರತಿದಿನ 5 ಪ್ರಶ್ನೆ</h1>
+      <p>ದೈನಂದಿನ ಕನ್ನಡ ಸಾಮಾನ್ಯ ಜ್ಞಾನ ಕ್ವಿಜ್ (@kannada_gk_5_daily)</p>
+    </header>
+
+    <div class="meta-bar">
+      <span id="playerBadge">ಆಟಗಾರ: -</span>
+      <span id="scoreDisplay">ಅಂಕ: 0</span>
+      <button class="lb-pill" onclick="openLeaderboard()">ಲೀಡರ್ ಬೋರ್ಡ್</button>
+    </div>
+
+    <!-- Top 320x50 Banner Slot (Isolated Iframe) -->
+    <div id="topAdSlot" class="ad-slot"></div>
+
+    <main class="card" id="appCard">
+      <h2 style="font-size:1.1rem; margin-bottom:12px;">ಕ್ವಿಜ್ ಆರಂಭಿಸಲು ವಿವರ ನೀಡಿ</h2>
+      <div class="form-group">
+        <label for="playerName">ನಿಮ್ಮ ಹೆಸರು *</label>
+        <input type="text" id="playerName" placeholder="" required />
+      </div>
+      <div class="form-group">
+        <label for="playerPlace">ನಿಮ್ಮ ಊರು *</label>
+        <input type="text" id="playerPlace" placeholder="" required />
+      </div>
+      <div id="datePickerBox"></div>
+      <div class="actions" style="margin-top:10px;">
+        <button class="btn btn-primary" onclick="startQuiz()">ಕ್ವಿಜ್ ಆರಂಭಿಸಿ</button>
+      </div>
+      <div id="startLeaderboard"></div>
+    </main>
+
+    <!-- Bottom 320x50 Banner Slot (Isolated Iframe) -->
+    <div id="bottomAdSlot" class="ad-slot"></div>
+
+    <footer>ಪ್ರತಿದಿನ ಹೊಸ 5 ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ ಕಲಿಯಿರಿ</footer>
+  </div>
+
+  <script>
+    const ADSTERRA_KEY = "6af995741b2e2d352096a710";
+    const ADSTERRA_SCRIPT_SRC = `https://www.highperformanceformat.com/${ADSTERRA_KEY}/invoke.js`;
+
+    function mountBannerIframe(containerId, slotLabel) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const iframe = document.createElement("iframe");
+      iframe.className = "ad-frame";
+      iframe.title = slotLabel;
+      iframe.scrolling = "no";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      container.innerHTML = "";
+      container.appendChild(iframe);
+
+      const doc = iframe.contentWindow && iframe.contentWindow.document;
+      if (!doc) return;
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 320px; height: 50px; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <script type="text/javascript">
+    window.atOptions = {
+      key: "${ADSTERRA_KEY}",
+      format: "iframe",
+      height: 50,
+      width: 320,
+      params: {}
+    };
+  <\/script>
+  <script type="text/javascript" src="${ADSTERRA_SCRIPT_SRC}"><\/script>
+</body>
+</html>`);
+      doc.close();
+    }
+
+    mountBannerIframe("topAdSlot", "Top Ad Banner");
+    mountBannerIframe("bottomAdSlot", "Bottom Ad Banner");
+
+    const SHEET_ID = "13n6YDAOrhZ9T913N8yCH0pJM2ExY0Adp1Pt4oCFAXWs";
+    const SHEET_URLS = [
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Upcoming`,
+      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Questions`
+    ];
+    const LB_STORAGE_KEY = "pratidina_5_prashne_leaderboard_v2";
+    const SHARE_BONUS_POINTS = 1;
+
+    const FALLBACK_MAIN_QUESTIONS = [
+      {
+        date: "ಇಂದಿನ ಕ್ವಿಜ್",
+        q: "ಚಂದ್ರಯಾನ-3 ನೌಕೆಯು ಚಂದ್ರನ ದಕ್ಷಿಣ ಧ್ರುವದಲ್ಲಿ ಯಾವ ದಿನಾಂಕದಂದು ಯಶಸ್ವಿಯಾಗಿ ಇಳಿಯಿತು?",
+        options: ["ಜುಲೈ 14, 2023", "ಆಗಸ್ಟ್ 23, 2023", "ಸೆಪ್ಟೆಂಬರ್ 2, 2023", "ಆಗಸ್ಟ್ 15, 2023"],
+        answer: 1,
+        explanation: "2023ರ ಆಗಸ್ಟ್ 23 ರಂದು ಚಂದ್ರಯಾನ-3 ಯಶಸ್ವಿಯಾಗಿ ಇಳಿಯುವ ಮೂಲಕ ಭಾರತವು ಚಂದ್ರನ ದಕ್ಷಿಣ ಧ್ರುವ ತಲುಪಿದ ಮೊದಲ ದೇಶವಾಯಿತು."
+      },
+      {
+        date: "ಇಂದಿನ ಕ್ವಿಜ್",
+        q: "ಭಾರತದ ಮೊದಲ ಕೃತಕ ಉಪಗ್ರಹ ಯಾವುದು?",
+        options: ["ಭಾಸ್ಕರ", "ಆರ್ಯಭಟ", "ರೋಹಿಣಿ", "ಇನ್ಸಾಟ್-1A"],
+        answer: 1,
+        explanation: "1975ರ ಏಪ್ರಿಲ್ 19 ರಂದು ಉಡಾವಣೆಯಾದ 'ಆರ್ಯಭಟ' ಭಾರತದ ಮೊದಲ ಕೃತಕ ಉಪಗ್ರಹವಾಗಿದೆ."
+      },
+      {
+        date: "ಇಂದಿನ ಕ್ವಿಜ್",
+        q: "ಇಂಟರ್ನೆಟ್‌ನಲ್ಲಿ 'WWW' ಇದರ ವಿಸ್ತೃತ ರೂಪವೇನು?",
+        options: ["World Web Wide", "World Wide Web", "Wide World Web", "Web World Wide"],
+        answer: 1,
+        explanation: "ಟಿಮ್ ಬರ್ನರ್ಸ್-ಲೀ ಅವರು 1989ರಲ್ಲಿ World Wide Web (WWW) ಅನ್ನು ಆವಿಷ್ಕರಿಸಿದರು."
+      },
+      {
+        date: "ಇಂದಿನ ಕ್ವಿಜ್",
+        q: "ಸೂರ್ಯನ ಅಧ್ಯಯನಕ್ಕಾಗಿ ಇಸ್ರೋ ಉಡಾವಣೆ ಮಾಡಿದ ಭಾರತದ ಮೊದಲ ಬಾಹ್ಯಾಕಾಶ ನೌಕೆ ಯಾವುದು?",
+        options: ["ಮಂಗಳಯಾನ", "ಆದಿತ್ಯ-L1", "ಗಗನಯಾನ", "ಚಂದ್ರಯಾನ-2"],
+        answer: 1,
+        explanation: "ಸೂರ್ಯನ ವಾತಾವರಣವನ್ನು ಅಧ್ಯಯನ ಮಾಡಲು 2023ರ ಸೆಪ್ಟೆಂಬರ್ 2 ರಂದು ಇಸ್ರೋ 'ಆದಿತ್ಯ-L1' ನೌಕೆಯನ್ನು ಉಡಾವಣೆ ಮಾಡಿತು."
+      },
+      {
+        date: "ಇಂದಿನ ಕ್ವಿಜ್",
+        q: "1 ಗಿಗಾಬೈಟ್ (1 GB) ಎಂದರೆ ಎಷ್ಟು ಮೆಗಾಬೈಟ್‌ಗಳಿಗೆ (MB) ಸಮ?",
+        options: ["100 MB", "1024 MB", "512 MB", "1000 KB"],
+        answer: 1,
+        explanation: "ಕಂಪ್ಯೂಟರ್ ಮೆಮೊರಿ ಲೆಕ್ಕಾಚಾರದಲ್ಲಿ 1 ಗಿಗಾಬೈಟ್ (GB) ಎಂದರೆ 1,024 ಮೆಗಾಬೈಟ್‌ಗಳಿಗೆ (MB) ಸಮನಾಗಿರುತ್ತದೆ."
+      }
+    ];
+
+    const FALLBACK_EXTRA_QUESTION = {
+      date: "ಬೋನಸ್ ಪ್ರಶ್ನೆ",
+      isBonus: true,
+      q: "ಕರ್ನಾಟಕದ ಏಕೈಕ 'ರಾಮ್ಸರ್ ತಾಣ' (Ramsar Wetland) ಯಾವುದು?",
+      options: ["ರಂಗನತಿಟ್ಟು ಪಕ್ಷಿಧಾಮ", "ಅತ್ತಿವೇರಿ ಪಕ್ಷಿಧಾಮ", "ಬನ್ನೇರುಘಟ್ಟ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ", "ಮಂದಗದ್ದೆ ಪಕ್ಷಿಧಾಮ"],
+      answer: 0,
+      explanation: "ಮಂಡ್ಯ ಜಿಲ್ಲೆಯ ರಂಗನತಿಟ್ಟು ಪಕ್ಷಿಧಾಮವು ಕರ್ನಾಟಕದ ಮೊದಲ ಮತ್ತು ಪ್ರಮುಖ ರಾಮ್ಸರ್ ತಾಣವಾಗಿದೆ."
+    };
+
+    let allLoadedQuestions = [];
+    let availableDates = [];
+    let selectedQuizDate = "";
+    let baseQuestions = [];
+    let extraQuestion = FALLBACK_EXTRA_QUESTION;
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let quizScore = 0;
+    let bonusUnlocked = false;
+    let answered = {};
+    let playerName = "";
+    let playerPlace = "";
+    let scoreSaved = false;
+
+    function getTotalScore() {
+      return quizScore + (bonusUnlocked ? SHARE_BONUS_POINTS : 0);
+    }
+
+    function getMaxPossibleScore() {
+      return activeQuestions.length + (bonusUnlocked ? SHARE_BONUS_POINTS : 0);
+    }
+
+    function updateScoreBadge() {
+      const totalPts = getTotalScore();
+      const maxPts = getMaxPossibleScore();
+      const bonusNote = bonusUnlocked ? ` (+${SHARE_BONUS_POINTS} ಬೋನಸ್)` : "";
+      document.getElementById("scoreDisplay").textContent = `ಅಂಕ: ${totalPts}/${maxPts}${bonusNote}`;
+    }
+
+    function getLeaderboard() {
+      try {
+        return JSON.parse(localStorage.getItem(LB_STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveToLeaderboard(name, place, totalPts, maxPts, hadBonus) {
+      const list = getLeaderboard();
+      list.push({
+        name: name.trim(),
+        place: place.trim(),
+        score: totalPts,
+        maxScore: maxPts,
+        bonus: hadBonus,
+        date: getTodayIST()
+      });
+      list.sort((a, b) => b.score - a.score);
+      localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+    }
+
+    function renderLeaderboardHTML() {
+      const list = getLeaderboard();
+      if (!list.length) {
+        return `<p style="margin-top:14px; font-size:0.88rem; color:var(--muted);">ಇನ್ನೂ ಯಾರೂ ಲೀಡರ್ ಬೋರ್ಡ್‌ನಲ್ಲಿ ದಾಖಲಾಗಿಲ್ಲ.</p>`;
+      }
+      const rows = list.slice(0, 10).map((row, i) => `
+        <tr>
+          <td>#${i + 1}</td>
+          <td><strong>${escapeHTML(row.name)}</strong> ${row.bonus ? "🎁" : ""}</td>
+          <td>${escapeHTML(row.place)}</td>
+          <td><strong>${row.score}/${row.maxScore}</strong></td>
+        </tr>
+      `).join("");
+      return `
+        <div class="lb-title">ಲೀಡರ್ ಬೋರ್ಡ್ (Top 10)</div>
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>ಕ್ರ.</th>
+              <th>ಹೆಸರು</th>
+              <th>ಊರು</th>
+              <th>ಅಂಕ</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openLeaderboard() {
+      document.getElementById("appCard").innerHTML = `
+        <div class="result-box">
+          <h2>ಲೀಡರ್ ಬೋರ್ಡ್</h2>
+          ${renderLeaderboardHTML()}
+          <div class="actions" style="margin-top:18px;">
+            <button class="btn btn-primary" onclick="location.reload()">ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '"') {
+          if (inQuotes && text[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(cur.trim());
+          cur = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && text[i + 1] === "\n") i++;
+          row.push(cur.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur !== "" || row.length) {
+        row.push(cur.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function normalizeDate(raw) {
+      if (!raw) return "";
+      const s = raw.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const dmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+      return s;
+    }
+
+    function getTodayIST() {
+      const now = new Date();
+      const istOffset = 5.5 * 60 * 60 * 1000;
+      const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + istOffset);
+      const y = ist.getFullYear();
+      const m = String(ist.getMonth() + 1).padStart(2, "0");
+      const d = String(ist.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseAnswerIndex(ansRaw) {
+      const a = (ansRaw || "").trim().toLowerCase();
+      if (a === "optiona" || a === "a" || a === "0" || a === "1") return 0;
+      if (a === "optionb" || a === "b" || a === "2") return 1;
+      if (a === "optionc" || a === "c" || a === "3") return 2;
+      if (a === "optiond" || a === "d" || a === "4") return 3;
+      return 0;
+    }
+
+    async function loadQuestions() {
+      let allItems = [];
+      for (const url of SHEET_URLS) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const csv = await res.text();
+          const rows = parseCSV(csv).slice(1);
+          rows.forEach(cols => {
+            if (cols[1] && cols[2]) {
+              allItems.push({
+                date: normalizeDate(cols[0]),
+                q: cols[1],
+                options: [cols[2] || "", cols[3] || "", cols[4] || "", cols[5] || ""],
+                answer: parseAnswerIndex(cols[6]),
+                explanation: cols[7] || "",
+                isBonus: false
+              });
+            }
+          });
+        } catch (e) {}
+      }
+
+      const today = getTodayIST();
+      const validItems = allItems.filter(i => i.date && i.date <= today);
+
+      // Deduplicate by date + question text and keep up to 5 questions per date
+      const perDateMap = new Map();
+      validItems.forEach(item => {
+        if (!perDateMap.has(item.date)) {
+          perDateMap.set(item.date, []);
+        }
+        const arr = perDateMap.get(item.date);
+        const exists = arr.some(x => x.q === item.q);
+        if (!exists && arr.length < 5) {
+          arr.push(item);
+        }
+      });
+
+      const cappedItems = [];
+      perDateMap.forEach(arr => cappedItems.push(...arr));
+
+      if (cappedItems.length > 0) {
+        allLoadedQuestions = cappedItems;
+        const datesSet = Array.from(perDateMap.keys()).sort().reverse();
+        availableDates = datesSet;
+        const defaultDate = datesSet.includes(today) ? today : datesSet[0];
+        selectQuestionsForDate(defaultDate);
+      } else {
+        allLoadedQuestions = FALLBACK_MAIN_QUESTIONS.slice(0, 5).map(q => ({ ...q, date: "ಇಂದಿನ ಕ್ವಿಜ್" }));
+        availableDates = [];
+        selectedQuizDate = "";
+        baseQuestions = FALLBACK_MAIN_QUESTIONS.slice(0, 5).map(q => ({ ...q, date: "ಇಂದಿನ ಕ್ವಿಜ್" }));
+        extraQuestion = FALLBACK_EXTRA_QUESTION;
+      }
+    }
+
+    function selectQuestionsForDate(targetDate) {
+      const today = getTodayIST();
+      const chosenDate = (targetDate && targetDate <= today) ? targetDate : targetDate;
+      selectedQuizDate = chosenDate || "";
+
+      const dayItems = selectedQuizDate
+        ? allLoadedQuestions.filter(item => item.date === selectedQuizDate)
+        : allLoadedQuestions;
+
+      if (dayItems.length >= 5) {
+        baseQuestions = dayItems.slice(0, 5);
+        extraQuestion = dayItems[5]
+          ? { ...dayItems[5], isBonus: true, date: "ಬೋನಸ್ ಪ್ರಶ್ನೆ" }
+          : FALLBACK_EXTRA_QUESTION;
+      } else if (dayItems.length > 0) {
+        baseQuestions = dayItems;
+        extraQuestion = FALLBACK_EXTRA_QUESTION;
+      } else {
+        baseQuestions = FALLBACK_MAIN_QUESTIONS;
+        extraQuestion = FALLBACK_EXTRA_QUESTION;
+      }
+    }
+
+    function renderDatePickerHTML() {
+      if (!availableDates.length) return "";
+      const today = getTodayIST();
+      const opts = availableDates.map(d => {
+        const cnt = allLoadedQuestions.filter(i => i.date === d).length;
+        const label = d === today ? `${d} (ಇಂದಿನ ದಿನದ್ದು - ${cnt} ಪ್ರಶ್ನೆ)` : `${d} (${cnt} ಪ್ರಶ್ನೆ)`;
+        const sel = d === selectedQuizDate ? "selected" : "";
+        return `<option value="${escapeHTML(d)}" ${sel}>${escapeHTML(label)}</option>`;
+      }).join("");
+      return `
+        <div class="form-group">
+          <label for="quizDateSelect">ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ (ಅಂದಿನ ದಿನದ್ದು ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ)</label>
+          <select id="quizDateSelect" onchange="onQuizDateChange(this.value)" style="width:100%; padding:11px 12px; border:1.5px solid var(--border); border-radius:10px; font-size:1rem; font-family:inherit; background:#fff;">
+            ${opts}
+          </select>
+        </div>
+      `;
+    }
+
+    function onQuizDateChange(newDate) {
+      selectQuestionsForDate(newDate);
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById("playerName").value.trim();
+      const placeInput = document.getElementById("playerPlace").value.trim();
+      if (!nameInput || !placeInput) {
+        alert("ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಊರು ನಮೂದಿಸಿ.");
+        return;
+      }
+      playerName = nameInput;
+      playerPlace = placeInput;
+      activeQuestions = [...baseQuestions];
+      currentIdx = 0;
+      quizScore = 0;
+      bonusUnlocked = false;
+      answered = {};
+      scoreSaved = false;
+      document.getElementById("playerBadge").textContent = `${playerName} (${playerPlace})`;
+      updateScoreBadge();
+      renderQuestion();
+    }
+
+    async function shareForBonus() {
+      if (bonusUnlocked) return;
+      const shareText = `ಪ್ರತಿದಿನ 5 ಪ್ರಶ್ನೆ - ಕನ್ನಡ ಸಾಮಾನ್ಯ ಜ್ಞಾನ ಕ್ವಿಜ್ ಆಡಿ ಮತ್ತು ಬೋನಸ್ ಅಂಕ ಪಡೆಯಿರಿ! ${window.location.href}`;
+      let shared = false;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "ಪ್ರತಿದಿನ 5 ಪ್ರಶ್ನೆ ಕ್ವಿಜ್",
+            text: shareText,
+            url: window.location.href
+          });
+          shared = true;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      if (!shared) {
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        shared = true;
+      }
+
+      if (shared) {
+        bonusUnlocked = true;
+        activeQuestions = [...baseQuestions, extraQuestion];
+        updateScoreBadge();
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const total = activeQuestions.length;
+      updateScoreBadge();
+
+      if (currentIdx >= total) {
+        const finalTotalPts = getTotalScore();
+        const finalMaxPts = getMaxPossibleScore();
+        if (!scoreSaved) {
+          saveToLeaderboard(playerName, playerPlace, finalTotalPts, finalMaxPts, bonusUnlocked);
+          scoreSaved = true;
+        }
+        document.getElementById("appCard").innerHTML = `
+          <div class="result-box">
+            <h2>ಕ್ವಿಜ್ ಪೂರ್ಣಗೊಂಡಿದೆ!</h2>
+            <p style="margin-top:6px;"><strong>${escapeHTML(playerName)}</strong> - ${escapeHTML(playerPlace)}</p>
+            <div class="score-big">${finalTotalPts} / ${finalMaxPts}</div>
+            <p style="font-size:0.9rem; color:var(--muted);">
+              ಪ್ರಶ್ನೆ ಅಂಕ: ${quizScore}/${total} ${bonusUnlocked ? `• ಶೇರ್ ಬೋನಸ್: +${SHARE_BONUS_POINTS}` : ""}
+            </p>
+            ${!bonusUnlocked ? `
+              <div class="share-bonus-box">
+                <p>ಬೇರೆಯವರೊಂದಿಗೆ ಶೇರ್ ಮಾಡಿ +${SHARE_BONUS_POINTS} ಬೋನಸ್ ಅಂಕ ಮತ್ತು 1 Extra ಪ್ರಶ್ನೆ ಪಡೆಯಿರಿ!</p>
+                <button class="btn btn-bonus" onclick="shareForBonus()">ಶೇರ್ ಮಾಡಿ ಬೋನಸ್ ಪಡೆಯಿರಿ</button>
+              </div>
+            ` : ""}
+            ${renderLeaderboardHTML()}
+            <div class="actions" style="margin-top:18px;">
+              <button class="btn btn-secondary" onclick="location.reload()">ಹೊಸ ಆಟಗಾರ</button>
+              <button class="btn btn-primary" onclick="startQuiz()">ಮತ್ತೆ ಆಡಿ</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = activeQuestions[currentIdx];
+      const badgeClass = item.isBonus ? "date-badge bonus-tag" : "date-badge";
+      const badgeText = item.isBonus
+        ? `🎁 Extra ಬೋನಸ್ ಪ್ರಶ್ನೆ • ${currentIdx + 1}/${total}`
+        : `${item.date ? `ದಿನಾಂಕ: ${item.date}` : "ಪ್ರತಿದಿನ 5 ಪ್ರಶ್ನೆ"} • ಪ್ರಶ್ನೆ ${currentIdx + 1}/${total}`;
+
+      document.getElementById("appCard").innerHTML = `
+        <div class="${badgeClass}">${badgeText}</div>
+        <div class="question-text">${escapeHTML(item.q)}</div>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackBox"></div>
+        <div class="explanation-box" id="explanationBox"></div>
+        ${!bonusUnlocked ? `
+          <div class="share-bonus-box">
+            <p>ಸ್ನೇಹಿತರಿಗೆ ಶೇರ್ ಮಾಡಿದರೆ +${SHARE_BONUS_POINTS} ಬೋನಸ್ ಅಂಕ + 1 Extra ಪ್ರಶ್ನೆ ಸಿಗುತ್ತದೆ!</p>
+            <button class="btn btn-bonus" onclick="shareForBonus()">ಶೇರ್ ಮಾಡಿ ಬೋನಸ್ (+1) & Extra ಪ್ರಶ್ನೆ ಪಡೆಯಿರಿ</button>
+          </div>
+        ` : `
+          <div class="share-status">🎁 ಬೋನಸ್ ಸಕ್ರಿಯವಾಗಿದೆ: +${SHARE_BONUS_POINTS} ಅಂಕ ಮತ್ತು 1 Extra ಪ್ರಶ್ನೆ ಸೇರಿದೆ!</div>
+        `}
+        <div class="actions">
+          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" ${currentIdx === 0 ? "disabled" : ""}>ಹಿಂದಿನದು</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">${currentIdx === total - 1 ? "ಫಲಿತಾಂಶ ನೋಡಿ" : "ಮುಂದಿನದು"}</button>
+        </div>
+      `;
+
+      const optionsBox = document.getElementById("optionsBox");
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+
+        if (answered[currentIdx] !== undefined) {
+          btn.disabled = true;
+          if (idx === item.answer) btn.classList.add("correct");
+          else if (idx === answered[currentIdx]) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectOption(idx, btn);
+        }
+        optionsBox.appendChild(btn);
+      });
+
+      if (answered[currentIdx] !== undefined) {
+        showAnswerFeedback(item, answered[currentIdx]);
+      }
+    }
+
+    function showAnswerFeedback(item, chosenIdx) {
+      const isRight = chosenIdx === item.answer;
+      document.getElementById("feedbackBox").textContent = isRight
+        ? "ಸರಿಯಾದ ಉತ್ತರ!"
+        : `ತಪ್ಪು ಉತ್ತರ. ಸರಿಯಾದ ಆಯ್ಕೆ: ${String.fromCharCode(65 + item.answer)}`;
+      if (item.explanation) {
+        const expBox = document.getElementById("explanationBox");
+        expBox.style.display = "block";
+        expBox.textContent = `ವಿವರಣೆ: ${item.explanation}`;
+      }
+    }
+
+    function selectOption(chosenIdx, clickedBtn) {
+      const item = activeQuestions[currentIdx];
+      answered[currentIdx] = chosenIdx;
+      const allBtns = document.querySelectorAll(".opt-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (chosenIdx === item.answer) {
+        quizScore++;
+        clickedBtn.classList.add("correct");
+      } else {
+        clickedBtn.classList.add("wrong");
+        if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+      }
+
+      showAnswerFeedback(item, chosenIdx);
+      updateScoreBadge();
+    }
+
+    function nextQuestion() {
+      if (currentIdx < activeQuestions.length) {
+        currentIdx++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    loadQuestions().then(() => {
+      const dp = document.getElementById("datePickerBox");
+      if (dp) dp.innerHTML = renderDatePickerHTML();
+      document.getElementById("startLeaderboard").innerHTML = renderLeaderboardHTML();
+    });
+  </script>
+</body>
+</html>
